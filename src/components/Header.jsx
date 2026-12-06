@@ -1,14 +1,42 @@
+import { useTheme } from "../context/ThemeContext"
+
 export default function Header() {
+    const {theme, toggleTheme} = useTheme();
     return (
         <header className="header">
-            <div className="header__inner">
-                <h1 style={{margin: 0, color: 'var(--brand)'}}>Лабораторна робота № 9</h1>
+            <h1 className="flex justify-between text-(--brand) pl-5 my-4 text-xl">Лабораторна робота № 10</h1>
+            <div className="flex justify-between space-x-6">
+                <nav className="nav gap-3" aria-label="Головна навігація">
+                    <a className="nav__link" href="#">Головна</a>
+                    <a className="nav__link" href="#">Про нас</a>
+                    <a className="nav__link" href="#">Контакти</a>
+                </nav>
+                <button id="theme-toggle"
+                    className="
+                        p-4 mr-5 mb-3 rounded-full
+                        bg-(--surface) hover:bg-(--brand-100)
+                        text-(--fg-muted) hover:text-(--fg)
+                        transition duration-300 ease-in-out
+                        focus:outline-none focus:ring-2 focus:ring-(--fg)
+                        border-0 cursor-pointer"
+                    type="button"
+                    aria-label="Переключити тему"
+                    onClick={toggleTheme}>
+                    {theme === 'light' ? 
+                    (<svg id="sun-icon" className="h-8 w-8 block dark:block" xmlns="http://www.w3.org/2000/svg"
+                    fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4
+                    12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16.5
+                    12a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+                    </svg>) :
+                    (<svg id="moon-icon" className="h-8 w-8 block dark:block" xmlns="http://www.w3.org/2000/svg"
+                    fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.718 9.718 0 0118
+                    15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.585.732-3.755A9.726 9.726 0 002.25 12c0 5.385 4.365 9.75
+                    9.75 9.75s9.75-4.365 9.75-9.75c0-.85-.147-1.67-.418-2.438z" />
+                    </svg>)}
+                </button>
             </div>
-            <nav className="nav" aria-label="Головна навігація">
-                <a className="nav__link" href="#">Головна</a>
-                <a className="nav__link" href="#">Про нас</a>
-                <a className="nav__link nav__link--cta" href="#">Контакти</a>
-            </nav>
         </header>
     )
 }
