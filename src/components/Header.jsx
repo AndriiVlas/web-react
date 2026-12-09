@@ -10,12 +10,12 @@ export default function Header({onNavigate}) {
 
     return (
         <header className="header">
-            <h1 className="flex justify-between text-(--brand) pl-5 my-4 text-xl">Лабораторна робота № 10</h1>
+            <h1 className="flex justify-between text-(--brand) pl-5 my-4 text-xl">Лабораторна робота № 11</h1>
             <div className="flex justify-between space-x-6">
                 <nav className="nav gap-3" aria-label="Головна навігація">
                     <a className="nav__link" href="#" onClick={(e) => go(e, 'home')}>Головна</a>
                     <a className="nav__link" href="#" onClick={(e) => go(e, 'about')}>Про нас</a>
-                    <a className="nav__link" href="#" onClick={(e) => e.preventDefault()}>Контакти</a>
+                    <a className="nav__link" href="#" onClick={(e) => go(e, 'contacts')}>Контакти</a>
                 </nav>
                 <button id="theme-toggle"
                     className="
