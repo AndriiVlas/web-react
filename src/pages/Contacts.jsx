@@ -1,10 +1,10 @@
-import ContactFormBasis from '../sections/ContactFormBasis'
+import ContactFormRHF from '../sections/ContactFormRHF'
 
-export default function Contactx() {
+export default function Contacts() {
     return (
         <>
             <h2 className="main__title">Контакти</h2>
-            <ContactFormBasis/>
+            <ContactFormRHF/>
         </>
     )
 }
