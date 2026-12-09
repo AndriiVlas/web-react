@@ -15,7 +15,7 @@ export default function Header({onNavigate}) {
                 <nav className="nav gap-3" aria-label="Головна навігація">
                     <a className="nav__link" href="#" onClick={(e) => go(e, 'home')}>Головна</a>
                     <a className="nav__link" href="#" onClick={(e) => go(e, 'about')}>Про нас</a>
-                    <a className="nav__link" href="#" onClick={(e) => e.preventDefault()}>Контакти</a>
+                    <a className="nav__link" href="#" onClick={(e) => go(e, 'contacts')}>Контакти</a>
                 </nav>
                 <button id="theme-toggle"
                     className="

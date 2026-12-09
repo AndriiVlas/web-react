@@ -3,7 +3,7 @@ import { useState } from 'react'
 export default function ContactFormBasis() {
     const [status, setStatus] = useState('idle');
     const [error, setError] = useState('');
-    const endpoint = 'https://postman-echo.com/post';
+    const endpoint = 'https://httpbin.org/post';
 
     async function onSubmit(e) {
         e.preventDefault();
@@ -39,7 +39,7 @@ export default function ContactFormBasis() {
                 <div className="contact-form__item">
                     <label className="contact-form__label" htmlFor="name">Ім'я</label>
                     <input className="contact-form__input" type="text" id="name" name="name" placeholder="Ваше ім'я" required
-                        minlength="2" maxlength="50" pattern="^[А-Яа-яЇїІіЄєҐґA-Za-z\s\-']+$"
+                        minLength="2" maxLength="50" pattern="^[А-Яа-яЇїІіЄєҐґA-Za-z\s\-']+$"
                         title="Ім'я може містити лише літери, апостроф або дефіс"/>
                 </div>
                 <div className="contact-form__item">
@@ -54,9 +54,9 @@ export default function ContactFormBasis() {
                 <div className="contact-form__item">
                     <label className="contact-form__label" htmlFor="msg">Повідомлення</label>
                     <textarea className="contact-form__textarea" id="msg" name="msg" placeholder="Ваше повідомлення" rows="5" required
-                        minlength="10" maxlength="500"></textarea>
+                        minLength="10" maxLength="500"></textarea>
                 </div>
-                <button className="contact-form__button" disabled={status === 'loading'}>Надіслати</button>
+                <button className="contact-form__button mr-2" disabled={status === 'loading'}>Надіслати</button>
 
                 {status==='loading' && <small className="text-blue-400">Надсилання...</small>}
                 {status==='error' && <small className="text-red-600">Помилка: {error}</small>}
