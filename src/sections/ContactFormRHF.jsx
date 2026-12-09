@@ -103,6 +103,7 @@ export default function ContactFormRHF() {
                     />
                     <small className="text-red-600">{errors.message?.message}</small>
                 </div>
+                
                 <p className="text-sm">Поля із зіркою (*) є обов'язковими</p>
                 <button className="contact-form__button mr-2" disabled={status === 'loading'}>Надіслати</button>
 
