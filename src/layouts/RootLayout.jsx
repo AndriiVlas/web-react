@@ -12,6 +12,11 @@ export default function RootLayout() {
             <Sidenav/>
             <main className="main">
                 <Outlet/>
+                {location.state?.from === "contact-success" && (
+                    <p style={{ marginTop: "1rem"}} className="text-green-600">
+                        Ви щойно надіслали форму зі сторінки "Контакти". Дані збережено.
+                    </p>
+                )}
             </main>
             <Footer/>
         </div>

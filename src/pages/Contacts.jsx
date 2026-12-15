@@ -1,5 +1,5 @@
 import {useState} from 'react'
-import ContactFormBasis from '../sections/ContactFormBasic'
+import ContactFormBasic from '../sections/ContactFormBasic'
 import ContactFormRHF from '../sections/ContactFormRHF'
 
 export default function Contacts() {
@@ -21,7 +21,7 @@ export default function Contacts() {
                     disabled={mode === 'rhf'}
                 >RHF JSON</button>
             </div>
-            {mode === 'basic' ? <ContactFormBasis/> : <ContactFormRHF/>}
+            {mode === 'basic' ? <ContactFormBasic/> : <ContactFormRHF/>}
         </>
     )
 }

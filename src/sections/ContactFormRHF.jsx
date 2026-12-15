@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
+import useNavigationCountdown from '../hooks/useNavigationCountdown'
 
 export default function ContactFormRHF() {
     const [status, setStatus] = useState('idle');
     const [error, setError] = useState('');
+    const { startCountdown } = useNavigationCountdown();
     const endpoint = 'https://jsonplaceholder.typicode.com/posts';
 
     const {
@@ -36,6 +38,11 @@ export default function ContactFormRHF() {
             console.log('JSONPlaceholder:', json);
             setStatus('success');
             reset();
+
+            startCountdown(5, "/", {
+                replace: true,
+                state: { from: "contact-success" },
+            });
         } catch (e) {
             setError(e.message || 'Network error');
             setStatus('error');
