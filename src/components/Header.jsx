@@ -1,21 +1,30 @@
 import { useTheme } from '../context/ThemeContext'
+import { NavLink } from 'react-router'
 
-export default function Header({onNavigate}) {
+export default function Header() {
     const {theme, toggleTheme} = useTheme();
 
-    function go(e, to) {
-        e.preventDefault();
-        onNavigate?.(to);
+    const baseClass = "nav__link";
+
+    function getNavLinkClass({isActive, isPending}) {
+        let classes = baseClass;
+        if (isPending) {
+            classes += " nav__link--pending";
+        }
+        if (isActive) {
+            classes += " nav__link--active";
+        }
+        return classes;
     }
 
     return (
         <header className="header">
-            <h1 className="flex justify-between text-(--brand) pl-5 my-4 text-xl">Лабораторна робота № 11</h1>
+            <h1 className="flex justify-between text-(--brand) pl-5 my-4 text-xl">Лабораторна робота № 12</h1>
             <div className="flex justify-between space-x-6">
                 <nav className="nav gap-3" aria-label="Головна навігація">
-                    <a className="nav__link" href="#" onClick={(e) => go(e, 'home')}>Головна</a>
-                    <a className="nav__link" href="#" onClick={(e) => go(e, 'about')}>Про нас</a>
-                    <a className="nav__link" href="#" onClick={(e) => go(e, 'contacts')}>Контакти</a>
+                    <NavLink className={getNavLinkClass} to="/" end>Головна</NavLink>
+                    <NavLink className={getNavLinkClass} to="/about">Про нас</NavLink>
+                    <NavLink className={getNavLinkClass} to="/contacts">Контакти</NavLink>
                 </nav>
                 <button id="theme-toggle"
                     className="

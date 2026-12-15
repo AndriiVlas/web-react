@@ -1,5 +1,5 @@
 import {useState} from 'react'
-import ContactFormBasis from '../sections/ContactFormBasis'
+import ContactFormBasis from '../sections/ContactFormBasic'
 import ContactFormRHF from '../sections/ContactFormRHF'
 
 export default function Contacts() {
