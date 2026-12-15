@@ -1,8 +1,10 @@
 import { useState } from 'react'
+import useNavigationCountdown from '../hooks/useNavigationCountdown'
 
-export default function ContactFormBasis() {
+export default function ContactFormBasic() {
     const [status, setStatus] = useState('idle');
     const [error, setError] = useState('');
+    const { startCountdown } = useNavigationCountdown();
     const endpoint = 'https://httpbin.org/post';
 
     async function onSubmit(e) {
@@ -26,6 +28,11 @@ export default function ContactFormBasis() {
 
             setStatus('success');
             form.reset();
+
+            startCountdown(5, "/", {
+                replace: true,
+                state: { from: "contact-success" },
+            });
         } catch (e) {
             setError(e.message || 'Network error');
             setStatus('error');

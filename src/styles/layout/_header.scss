@@ -43,6 +43,6 @@
     }
 
     &__link--active {
-        border-bottom: 1px solid green;
+        border-bottom: 1px solid var(--brand);
     }
 }
