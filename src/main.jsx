@@ -3,15 +3,16 @@ import { createRoot } from 'react-dom/client'
 import './styles/main.scss'
 import './styles/tw.css'
 import App from './App.jsx'
-import {ThemeProvider} from "./context/ThemeContext.jsx"
+import { store } from './app/store.js'
 import { BrowserRouter } from 'react-router'
+import { Provider } from 'react-redux'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter basename="/web-react/">
-      <ThemeProvider initial="light">
-        <App/>
-      </ThemeProvider>
-    </BrowserRouter>
+    <Provider store={store}>
+        <BrowserRouter basename="/web-react/">
+          <App/>
+        </BrowserRouter>
+    </Provider>
   </StrictMode>
 )
