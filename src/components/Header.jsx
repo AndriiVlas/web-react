@@ -1,8 +1,15 @@
-import { useTheme } from '../context/ThemeContext'
+import { useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import { NavLink } from 'react-router'
+import { toggleTheme } from '../features/theme/themeSlice';
 
 export default function Header() {
-    const {theme, toggleTheme} = useTheme();
+    const mode = useSelector((state) => state.theme.mode);
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        document.documentElement.dataset.theme = mode;
+    }, [mode]);
 
     const baseClass = "nav__link";
 
@@ -19,7 +26,7 @@ export default function Header() {
 
     return (
         <header className="header">
-            <h1 className="flex justify-between text-(--brand) pl-5 my-4 text-xl">Лабораторна робота № 12</h1>
+            <h1 className="flex justify-between text-(--brand) pl-5 my-4 text-xl">Лабораторна робота № 13</h1>
             <div className="flex justify-between space-x-6">
                 <nav className="nav gap-3" aria-label="Головна навігація">
                     <NavLink className={getNavLinkClass} to="/" end>Головна</NavLink>
@@ -36,8 +43,8 @@ export default function Header() {
                         border-0 cursor-pointer"
                     type="button"
                     aria-label="Переключити тему"
-                    onClick={toggleTheme}>
-                    {theme === 'light' ? 
+                    onClick={() => dispatch(toggleTheme())}>
+                    {mode === 'light' ? 
                     (<svg id="sun-icon" className="h-8 w-8 block dark:block" xmlns="http://www.w3.org/2000/svg"
                     fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4
